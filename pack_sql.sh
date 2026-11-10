@@ -41,19 +41,18 @@ if [ -z "${outdir}" ]; then
   outdir=$(pwd)
 fi
 
-plus=$1
+extra=$1
 [ "$#" -eq 0 ] || shift
-if [ -z "${plus}" ]; then
-  plus=""
+if [ -z "${extra}" ]; then
+  extra=""
 fi
 
 echo -e "${M}${dbtag}-${build} ${C}${indir} -> ${outdir}${Z}"
-echo "pack to ${outdir} from ${indir} plus=${plus}"
+echo "pack to ${outdir} from ${indir} extra=${extra}"
 
 # M A I N
 
 echo -e "${C}packing ${Y}${dbtag}${Z}"
 echo "ant pack with dbtag=${dbtag}"
 mkdir -p "${outdir}"
-ant -f make-dist-sql.xml -Ddbdir=${indir} -Ddbtag=${dbtag} -Dversion="${build}" -Doutdir="${outdir}" -Dplus="${plus}"
-
+ant -f make-dist-sql.xml -Ddbdir=${indir} -Ddbtag=${dbtag} -Dversion="${build}" -Doutdir="${outdir}" -Dextra="${extra}"
