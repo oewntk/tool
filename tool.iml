@@ -27,6 +27,7 @@
       <excludeFolder url="file://$MODULE_DIR$/pr" />
       <excludeFolder url="file://$MODULE_DIR$/out-pr" />
       <excludeFolder url="file://$MODULE_DIR$/pr_1456" />
+      <excludeFolder url="file://$MODULE_DIR$/out-pr_nids" />
     </content>
   </component>
 </module>
