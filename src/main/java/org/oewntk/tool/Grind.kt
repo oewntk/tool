@@ -58,7 +58,8 @@ object Grind {
         val inSerialization by parser.option(  serializationModeArg,  shortName = "is", fullName = "in_serialization",   description = "Serialization mode")              .default(SerializationMode.OEWN)
         val inJson by parser.option(           jsonMethodArg,         shortName = "ij", fullName = "in_json",            description = "JSON input method")               .default(JsonMethod.JSON_ELEMENT)
         val inOne by parser.option(            ArgType.Boolean,       shortName = "i1", fullName = "in_one",             description = "Input one file")                  .default(false)
-        val inPlus by parser.option(           ArgType.Boolean,       shortName = "p",  fullName = "plus",               description = "Plus input")                      .default(false)
+        var inPlus by parser.option(           ArgType.Boolean,       shortName = "p",  fullName = "plus",               description = "Plus input")                      .default(false)
+        val inBase by parser.option(           ArgType.Boolean,       shortName = "b",  fullName = "base",               description = "Base input")                      .default(false)
         val outNone by parser.option(          ArgType.Boolean,       shortName = "on", fullName = "out_none",           description = "No output")                       .default(false)
         val outFormat by parser.option(        formatArg,             shortName = "of", fullName = "out_format",         description = "Output format")                   .default(Format.YAML)
         val out2 by parser.option(             ArgType.String,        shortName = "o2", fullName = "out2",               description = "Extra output dir or file")        .default("")
@@ -82,6 +83,9 @@ object Grind {
         val traceHeap by parser.option(        ArgType.Boolean,       shortName = "th", fullName = "trace:heap",         description = "trace heap")                      .default(false)
         // @formatter:on
         parser.parse(args)
+        if (inPlus) {
+            System.err.println("'-p','--plus' is deprecated (uses FactoryPlus), plus=true by default, use '-b','--base' to turn it off")
+        }
         if (verbose) {
             System.err.println("in: $in1")
             System.err.println("in2: $in2")
@@ -124,6 +128,7 @@ object Grind {
             in2,
             inFormat,
             inPlus,
+            inBase,
             inSerialization,
             inOne,
             inJson,

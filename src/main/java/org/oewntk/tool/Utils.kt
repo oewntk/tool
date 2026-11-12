@@ -38,6 +38,7 @@ object Utils {
         input2: String?,
         inFormat: Format,
         inPlus: Boolean,
+        inBase: Boolean,
         inSerialization: SerializationMode,
         inOne: Boolean,
         inJson: JsonMethod,
@@ -51,7 +52,7 @@ object Utils {
             FactoryPlus(inputFile, inputFile2!!, inverses = inverses, verbose = verbose).get()!!
         else when (inFormat) {
             Format.SER -> SerFactory(inputFile).get()!!
-            Format.YAML -> YamlFactory(inputFile, inputFile2, inverses = inverses, throws = throws, verbose = verbose).get()!!
+            Format.YAML -> YamlFactory(inputFile, inputFile2, base=inBase, inverses = inverses, throws = throws, verbose = verbose).get()!!
             Format.XML-> XmlFactory(inputFile, inputFile2, verbose = verbose).get()!!
             Format.WNDB -> WndbFactory(inputFile, inputFile2, verbose = verbose).get()!!
             Format.JSON -> {
