@@ -49,6 +49,7 @@ object Find {
         val inJson by parser.option(           jsonMethodArg,         shortName = "ij", fullName = "in_json",            description = "JSON input method")               .default(JsonMethod.JSON_ELEMENT)
         val inOne by parser.option(            ArgType.Boolean,       shortName = "i1", fullName = "in_one",             description = "Input one file")                  .default(false)
         val inPlus by parser.option(           ArgType.Boolean,       shortName = "p",  fullName = "plus",               description = "Plus input")                      .default(false)
+        val inBase by parser.option(           ArgType.Boolean,       shortName = "b",  fullName = "base",               description = "Base input")                      .default(false)
         val outFormat by parser.option(        formatArg,             shortName = "of", fullName = "out_format",         description = "Output format")                   .default(Format.JSON)
         val out2 by parser.option(             ArgType.String,        shortName = "o2", fullName = "out2",               description = "Extra output dir or file")        .default("")
         val outOne by parser.option(           ArgType.Boolean,       shortName = "o1", fullName = "out_one",            description = "Output one file")                 .default(false)
@@ -104,6 +105,7 @@ object Find {
             in2,
             inFormat,
             inPlus,
+            inBase,
             inSerialization,
             inOne,
             inJson,

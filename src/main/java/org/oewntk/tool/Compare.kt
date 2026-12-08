@@ -53,6 +53,7 @@ object Compare {
         val inAJson by parser.option(           jsonMethodArg,         shortName = "Aij", fullName = "a_in_json",           description = "A JSON input method")           .default(JsonMethod.JSON_ELEMENT)
         val inAOne by parser.option(            ArgType.Boolean,       shortName = "Ai1", fullName = "a_in_one",            description = "Input one file")                .default(false)
         val inAPlus by parser.option(           ArgType.Boolean,       shortName = "Ap",  fullName = "a_plus",              description = "A Plus input")                  .default(false)
+        val inABase by parser.option(           ArgType.Boolean,       shortName = "Ab",  fullName = "a_base",              description = "Base input")                    .default(false)
         val aInverses by parser.option(         ArgType.Boolean,       shortName = "Ar",  fullName = "a_inverses",          description = "Generate inverse relations")    .default(false)
 
         val inB1 by parser.argument(            ArgType.String,                                                             description = "B Input dir or file")
@@ -62,6 +63,7 @@ object Compare {
         val inBJson by parser.option(           jsonMethodArg,         shortName = "Bij", fullName = "b_in_json",           description = "B JSON input method")           .default(JsonMethod.JSON_ELEMENT)
         val inBOne by parser.option(            ArgType.Boolean,       shortName = "Bi1", fullName = "b_in_one",            description = "Input one file")                .default(false)
         val inBPlus by parser.option(           ArgType.Boolean,       shortName = "Bp",  fullName = "b_plus",              description = "B Plus input")                  .default(false)
+        val inBBase by parser.option(           ArgType.Boolean,       shortName = "Bb",  fullName = "b_base",              description = "B Base input")                  .default(false)
         val bInverses by parser.option(         ArgType.Boolean,       shortName = "Br",  fullName = "b_inverses",          description = "Generate inverse relations")    .default(false)
 
         val doNotThrow by parser.option(        ArgType.Boolean,       shortName = "nt", fullName = "no_throw",             description = "Do not throw")                  .default(true)
@@ -106,6 +108,7 @@ object Compare {
             inA2,
             inAFormat,
             inAPlus,
+            inABase,
             inASerialization,
             inAOne,
             inAJson,
@@ -123,6 +126,7 @@ object Compare {
             inB2,
             inBFormat,
             inBPlus,
+            inBBase,
             inBSerialization,
             inBOne,
             inBJson,
