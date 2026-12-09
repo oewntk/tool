@@ -4,7 +4,7 @@
 
 IN=.
 IN2=.
-OUT=out
+OUT=out-plus
 
 declare -A BY_KEY_GRIND
 export BY_KEY_GRIND=(

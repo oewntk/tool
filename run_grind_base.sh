@@ -11,7 +11,7 @@ on_err() {
 trap on_err ERR
 
 source define_colors.sh
-source define_args_grind.sh
+source define_args_grind_base.sh
 
 if [ "$1" == "-h" ]; then
   ./grind.sh --help
@@ -28,6 +28,7 @@ for k in ${ks}; do
   args=$(echo "${args}" | sed 's/\s\+/ /g')
   echo -e "${Y}${k}${Z}"
   echo -e "${B}${args}${Z}"
+
   cl="./grind.sh -v -tt ${args}"
   if ! eval "${cl}"; then
     echo -e "${R}${cl}${Z}"
