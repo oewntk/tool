@@ -4,8 +4,7 @@
 
 IN=.
 IN2=.
-INB=out
-INB_PLUS=out-plus
+INB=out-plus
 
 declare -A BY_KEY_COMPARE
 export BY_KEY_COMPARE=(
@@ -27,15 +26,11 @@ export BY_KEY_COMPARE=(
 [JSN_M_JSN_O1]="-Ar -Br -Ais m -Bis o -Bi1  -Aif json -Bif json  ${INB}/json_model/oewn-model.json       ${INB}/json1                      "
 [JSN_M_JSN_D]=" -Ar -Br -Ais m -Bis d       -Aif json -Bif json  ${INB}/json_model/oewn-model.json       ${INB}/json_data_je               "
 [JSN_M_JSN_D1]="-Ar -Br -Ais m -Bis d -Bi1  -Aif json -Bif json  ${INB}/json_model/oewn-model.json       ${INB}/json_data1                 "
-
-# generated plus with saved plus
-[YAM_PLUS_PLUSYAM]=" -Ap -Ar -Br            -Aif yaml -Bif yaml  ${IN}/yamlplus -Ai2 ${IN2}/yaml2        ${INB_PLUS}/yaml                  "
 )
 export KEYS_COMPARE="${!BY_KEY_COMPARE[@]}"
 export KEYS_COMPARE="
 YAM_JSN_M YAM_SER YAM_YAM YAM_JSN_M YAM_JSN_O YAM_JSN_O1 YAM_JSN_D YAM_JSN_D1
 JSN_M_JSN_O JSN_M_JSN_O1 JSN_M_JSN_D JSN_M_JSN_D1
-YAM_PLUS_PLUSYAM
 "
 
 # exclude YAM_WNB YAM_WNB_C because WNDB is a lossy format

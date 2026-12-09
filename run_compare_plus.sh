@@ -11,7 +11,7 @@ on_err() {
 trap on_err ERR
 
 source define_colors.sh
-source define_args_compare.sh
+source define_args_compare_plus.sh
 
 if [ "$1" == "-h" ]; then
   ./compare.sh --help
