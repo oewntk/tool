@@ -11,7 +11,7 @@ on_err() {
 trap on_err ERR
 
 source define_colors.sh
-source define_args_factory.sh
+source define_args_factory_base.sh
 
 if [ "$1" == "-h" ]; then
   ./factory.sh --help
@@ -20,11 +20,11 @@ fi
 
 ks="$1"
 if [ -z "$1" ] ;then
-  ks="${KEYS_FACTORY}"
+  ks="${KEYS_FACTORY_BASE}"
   fi
 
 for k in ${ks}; do
-  args=${BY_KEY_FACTORY[${k}]}
+  args=${BY_KEY_FACTORY_BASE[${k}]}
   args=$(echo "${args}" | sed 's/\s\+/ /g')
   echo -e "${Y}${k}${Z}"
   echo -e "${B}${args}${Z}"
