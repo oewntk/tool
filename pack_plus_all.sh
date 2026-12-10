@@ -27,7 +27,7 @@ function check_file() {
     if [ -e "${t}" ]; then
         echo -e "${B}${t}${Z}"
         pushd "${distdir}" >/dev/null
-        ln -sf "${t}"
+        ln -sf "${t}" .
         popd  >/dev/null
     else
         echo -e "${R}${t}${Z}"

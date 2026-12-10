@@ -27,7 +27,7 @@ function check_file() {
     if [ -e "${t}" ]; then
         echo -e "${B}${t}${Z}"
         pushd "${distdir}" >/dev/null
-        ln -sf "${t}"
+        ln -sf "${t}" .
         popd  >/dev/null
     else
         echo -e "${R}${t}${Z}"
@@ -37,35 +37,35 @@ function check_file() {
 
 function pack_yaml(){
     echo -e "${M}yaml2yaml${Z}"
-     ./pack_yaml.sh "${TAG}" "${BUILD}" "out/yaml" "${distdir}/yaml" "oewn"
-    check_file "${distdir}/yaml/oewn-${TAG}.yaml.zip"
+     ./pack_yaml.sh "${TAG}" "${BUILD}" "out-base/yaml" "${distdir}/yaml" "oewn-base"
+    check_file "${distdir}/yaml/oewn-base-${TAG}.yaml.zip"
 }
 
 function pack_json(){
     echo -e "${M}yaml2json${Z}"
-    ./pack_json.sh "${TAG}" "${BUILD}" "out/json" "${distdir}/json" "oewn"
-    ./pack_json.sh "${TAG}" "${BUILD}" "out/json_data" "${distdir}/json" "oewn-data"
-    ./pack_json.sh "${TAG}" "${BUILD}" "out/json_model" "${distdir}/json" "oewn-model"
-    check_file "${distdir}/json/oewn-${TAG}.json.zip"
-    check_file "${distdir}/json/oewn-data-${TAG}.json.zip"
-    check_file "${distdir}/json/oewn-model-${TAG}.json.zip"
+    ./pack_json.sh "${TAG}" "${BUILD}" "out-base/json" "${distdir}/json" "oewn-base"
+    ./pack_json.sh "${TAG}" "${BUILD}" "out-base/json_data" "${distdir}/json" "oewn-base-data"
+    ./pack_json.sh "${TAG}" "${BUILD}" "out-base/json_model" "${distdir}/json" "oewn-base-model"
+    check_file "${distdir}/json/oewn-base-${TAG}.json.zip"
+    check_file "${distdir}/json/oewn-base-data-${TAG}.json.zip"
+    check_file "${distdir}/json/oewn-base-model-${TAG}.json.zip"
 }
 
 function pack_wndb(){
-    echo -e "${M}yaml2wndb${Z}" "out/sql" "${distdir}/sql"
-    ./pack_wndb.sh "${TAG}" "${BUILD}" "out/wndb" "${distdir}/wndb" ""
-    ./pack_wndb.sh "${TAG}" "${BUILD}" "out/wndb_compat" "${distdir}/wndb" "-compat"
-    check_file "${distdir}/wndb/oewn-${TAG}.dict.tar.gz"
-    check_file "${distdir}/wndb/oewn-${TAG}.zip"
-    check_file "${distdir}/wndb/oewn-${TAG}_bare.dict.tar.gz"
-    check_file "${distdir}/wndb/oewn-${TAG}_bare.zip"
-    check_file "${distdir}/wndb/oewn-compat-${TAG}.dict.tar.gz"
-    check_file "${distdir}/wndb/oewn-compat-${TAG}.zip"
+    echo -e "${M}yaml2wndb${Z}" "out-base/sql" "${distdir}/sql"
+    ./pack_wndb.sh "base-${TAG}" "${BUILD}" "out-base/wndb" "${distdir}/wndb" ''
+    ./pack_wndb.sh "base-${TAG}" "${BUILD}" "out-base/wndb_compat" "${distdir}/wndb" '-compat'
+    check_file "${distdir}/wndb/oewn-base-${TAG}.dict.tar.gz"
+    check_file "${distdir}/wndb/oewn-base-${TAG}.zip"
+    check_file "${distdir}/wndb/oewn-base-${TAG}_bare.dict.tar.gz"
+    check_file "${distdir}/wndb/oewn-base-${TAG}_bare.zip"
+    check_file "${distdir}/wndb/oewn-compat-base-${TAG}.dict.tar.gz"
+    check_file "${distdir}/wndb/oewn-compat-base-${TAG}.zip"
 }
 
 function pack_sql(){
     echo -e "${M}yaml2sql${Z}"
-    ./pack_sql.sh "${TAG}" "${BUILD}" "out/sql" "${distdir}/sql" ""
+    ./pack_sql.sh "${TAG}" "${BUILD}" "out-base/sql" "${distdir}/sql" "-base"
     check_file "${distdir}/sql/oewn-${TAG}-mysql-${BUILD}.zip"
     check_file "${distdir}/sql/oewn-${TAG}-sqlite-${BUILD}.zip"
 }
