@@ -4,21 +4,22 @@
 
 IN=out-plus
 
-declare -A BY_KEY_FACTORY_PLUS
-export BY_KEY_FACTORY_PLUS=(
+declare -A BY_KEY_FACTORY
+export BY_KEY_FACTORY=(
 #          FLAGS        FROM      INPUT
 #___________________________ ______________________________________
 [SER]="                -if ser   ${IN}/ser/oewn.ser               "
 [YAM]="                -if yaml  ${IN}/yaml                       "
-[JSN_O]="  -is o       -if json  ${IN}/json                       "
-[JSN_O1]=" -is o -i1   -if json  ${IN}/json1                      "
-[JSN_DA]=" -is d -ij a -if json  ${IN}/json_data_ja               "
-[JSN_DJ]=" -is d -ij j -if json  ${IN}/json_data_je               "
-[JSN_DV]=" -is d -ij v -if json  ${IN}/json_data_vw               "
-[JSN_D1]=" -is d -i1   -if json  ${IN}/json_data1                 "
-[JSN_M]="  -is m       -if json  ${IN}/json_model/oewn-model.json "
 [WNB]="                -if wndb  ${IN}/wndb                       "
 [WNB_C]="              -if wndb  ${IN}/wndb_compat                "
+
+[JSN_M]="  -is m       -if json  ${IN}/json_model/oewn-model.json "
+[JSN_O]="  -is o       -if json  ${IN}/json                       "
+[JSN_O1]=" -is o -i1   -if json  ${IN}/json1                      "
+[JSN_D]="  -is d       -if json  ${IN}/json_data                  "
+[JSN_D1]=" -is d -i1   -if json  ${IN}/json_data1                 "
+[JSN_DA]=" -is d -ij a -if json  ${IN}/json_data_ja               "
+[JSN_DV]=" -is d -ij v -if json  ${IN}/json_data_vw               "
 )
-export KEYS_FACTORY_PLUS="${!BY_KEY_FACTORY_PLUS[@]}"
-export KEYS_FACTORY_PLUS="SER YAM JSN_O JSN_O1 JSN_DA JSN_DJ JSN_DV JSN_D1 JSN_M WNB WNB_C"
+export KEYS_FACTORY="${!BY_KEY_FACTORY[*]}"
+export KEYS_FACTORY="SER YAM WNB WNB_C JSN_M JSN_O JSN_O1 JSN_D JSN_D1 JSN_DA JSN_DV"

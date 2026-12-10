@@ -20,11 +20,11 @@ fi
 
 ks="$1"
 if [ -z "$1" ] ;then
-  ks="${KEYS_FACTORY_PLUS}"
+  ks="${KEYS_FACTORY}"
   fi
 
 for k in ${ks}; do
-  args=${BY_KEY_FACTORY_PLUS[${k}]}
+  args=${BY_KEY_FACTORY[${k}]}
   args=$(echo "${args}" | sed 's/\s\+/ /g')
   echo -e "${Y}${k}${Z}"
   echo -e "${B}${args}${Z}"
