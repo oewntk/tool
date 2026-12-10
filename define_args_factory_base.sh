@@ -2,7 +2,7 @@
 
 # Copyright (c) 2021-2026. Bernard Bou.
 
-IN=out
+IN=out-base
 
 declare -A BY_KEY_FACTORY_BASE
 export BY_KEY_FACTOR_BASE=(

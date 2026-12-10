@@ -4,7 +4,7 @@
 
 IN=.
 IN2=.
-INB=out
+INB=out-base
 
 declare -A BY_KEY_COMPARE
 export BY_KEY_COMPARE=(
