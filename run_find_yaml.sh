@@ -47,7 +47,7 @@ fi
 yaml_out_args=$(echo "$yaml_out_args" | sed 's/\s\+/ /g')
 echo -e "${M}${yaml_out_args}${Z}"
 
-cl="./find.sh ${model_args} ${out_args} ${yaml_out_args} $@"
+cl="./find.sh ${model_args} ${out_args} ${yaml_out_args} $*"
 # echo $cl
 
 if ! eval "${cl}"; then

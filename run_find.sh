@@ -39,7 +39,7 @@ out_args=$(echo "$out_args" | sed 's/\s\+/ /g')
 echo -e "${M}${out_args}${Z}"
 
 
-cl="./find.sh ${model_args} ${out_args} $@"
+cl="./find.sh ${model_args} ${out_args} $*"
 #echo $cl
 
 if ! eval "${cl}"; then

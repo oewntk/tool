@@ -14,18 +14,18 @@ declare -A BY_KEY_FIND
 export BY_KEY_FIND=(
 #              FLAGS        FROM      INPUT
 #_________________________________________________________________________________
-[SER]="                    -if ser   ${IN}/${IN_SER}                             "
-[YAM]="                    -if yaml  ${IN}/${IN_YAML}                            "
-[WNB]="                    -if wndb  ${IN}/${IN_WNDB}                            "
-[WNB_C]="                  -if wndb  ${IN}/${IN_WNDB}_compat                     "
+[SER]="                    -if ser   ${IN}-base/${IN_SER}                        "
+[YAM]="                    -if yaml  ${IN}-base/${IN_YAML}                       "
+[WNB]="                    -if wndb  ${IN}-base/${IN_WNDB}                       "
+[WNB_C]="                  -if wndb  ${IN}-base/${IN_WNDB}_compat                "
 
-[JSN_M]="      -is m       -if json  ${IN}/${IN_JSON}_model/${IN_JSON_FILE}      "
-[JSN_O]="      -is o       -if json  ${IN}/${IN_JSON}                            "
-[JSN_O1]="     -is o -i1   -if json  ${IN}/${IN_JSON}1                           "
-[JSN_D]="      -is d       -if json  ${IN}/${IN_JSON}_data                       "
-[JSN_D1]="     -is d -i1   -if json  ${IN}/${IN_JSON}_data1                      "
-[JSN_DA]="     -is d -ij a -if json  ${IN}/${IN_JSON}_data_ja                    "
-[JSN_DV]="     -is d -ij v -if json  ${IN}/${IN_JSON}_data_vw                    "
+[JSN_M]="      -is m       -if json  ${IN}-base/${IN_JSON}_model/${IN_JSON_FILE} "
+[JSN_O]="      -is o       -if json  ${IN}-base/${IN_JSON}                       "
+[JSN_O1]="     -is o -i1   -if json  ${IN}-base/${IN_JSON}1                      "
+[JSN_D]="      -is d       -if json  ${IN}-base/${IN_JSON}_data                  "
+[JSN_D1]="     -is d -i1   -if json  ${IN}-base/${IN_JSON}_data1                 "
+[JSN_DA]="     -is d -ij a -if json  ${IN}-base/${IN_JSON}_data_ja               "
+[JSN_DV]="     -is d -ij v -if json  ${IN}-base/${IN_JSON}_data_vw               "
 
 [PLUSSER]="                -if ser   ${IN}-plus/${IN_SER}                        "
 [PLUSYAM]="                -if yaml  ${IN}-plus/${IN_YAML}                       "
@@ -40,7 +40,7 @@ export BY_KEY_FIND=(
 [PLUSJSN_DA]=" -is d -ij a -if json  ${IN}-plus/${IN_JSON}_data_ja               "
 [PLUSJSN_DV]=" -is d -ij v -if json  ${IN}-plus/${IN_JSON}_data_vw               "
 )
-export KEYS_FIND="${!BY_KEY_FIND[@]}"
+export KEYS_FIND="${!BY_KEY_FIND[*]}"
 export KEYS_FIND="
     SER     YAM     WNB     WNB_C     JSN_M     JSN_O     JSN_O1     JSN_D     JSN_D1     JSN_DA    JSN_DV
 PLUSSER PLUSYAM PLUSWNB PLUSWNB_C PLUSJSN_M PLUSJSN_O PLUSJSN_O1 PLUSJSN_D PLUSJSN_D1 PLUSJSN_DAPLUSJSN_DV
