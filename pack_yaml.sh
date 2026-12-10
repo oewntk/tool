@@ -52,15 +52,15 @@ echo "pack ${outfile}-${dbtag}.yaml.zip to ${outdir} from ${indir}"
 
 # M A I N
 
-mkdir -p ${outdir}
+mkdir -p "${outdir}"
 
 ZIP_ARCHIVE=${outdir}/${outfile}-${dbtag}.yaml.zip
-echo -e "${M}pack to $(basename ${ZIP_ARCHIVE})${Z}"
-rm -f ${ZIP_ARCHIVE}
-zip -j ${ZIP_ARCHIVE} "${indir}"/*
-zip ${ZIP_ARCHIVE} OEWN_LICENSE.md
+echo -e "${M}pack to $(basename "${ZIP_ARCHIVE}")${Z}"
+rm -f "${ZIP_ARCHIVE}"
+zip -j "${ZIP_ARCHIVE}" "${indir}"/*
+zip "${ZIP_ARCHIVE}" OEWN_LICENSE.md
 echo -e "${C}"
-unzip -l ${ZIP_ARCHIVE}
+unzip -l "${ZIP_ARCHIVE}"
 echo -en "${Z}"
 echo -e "${G}${ZIP_ARCHIVE}${Z}"
 echo

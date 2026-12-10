@@ -23,11 +23,11 @@ distdir=$(readlink -m "${distdir}")
 # L I B
 
 function check_file() {
-    local t=$(readlink -m "$1")
+    t=$(readlink -m "$1")
     if [ -e "${t}" ]; then
         echo -e "${B}${t}${Z}"
         pushd "${distdir}" >/dev/null
-        ln -sf "${t}"
+        ln -sf "${t}" .
         popd  >/dev/null
     else
         echo -e "${R}${t}${Z}"

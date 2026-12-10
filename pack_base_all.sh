@@ -23,7 +23,7 @@ distdir=$(readlink -m "${distdir}")
 # L I B
 
 function check_file() {
-    local t=$(readlink -m "$1")
+    t=$(readlink -m "$1")
     if [ -e "${t}" ]; then
         echo -e "${B}${t}${Z}"
         pushd "${distdir}" >/dev/null
@@ -59,15 +59,15 @@ function pack_wndb(){
     check_file "${distdir}/wndb/oewn-base-${TAG}.zip"
     check_file "${distdir}/wndb/oewn-base-${TAG}_bare.dict.tar.gz"
     check_file "${distdir}/wndb/oewn-base-${TAG}_bare.zip"
-    check_file "${distdir}/wndb/oewn-compat-base-${TAG}.dict.tar.gz"
-    check_file "${distdir}/wndb/oewn-compat-base-${TAG}.zip"
+    check_file "${distdir}/wndb/oewn-base-${TAG}-compat.dict.tar.gz"
+    check_file "${distdir}/wndb/oewn-base-${TAG}-compat.zip"
 }
 
 function pack_sql(){
     echo -e "${M}yaml2sql${Z}"
     ./pack_sql.sh "${TAG}" "${BUILD}" "out-base/sql" "${distdir}/sql" "-base"
-    check_file "${distdir}/sql/oewn-${TAG}-mysql-${BUILD}.zip"
-    check_file "${distdir}/sql/oewn-${TAG}-sqlite-${BUILD}.zip"
+    check_file "${distdir}/sql/oewn-base-${TAG}-mysql-${BUILD}.zip"
+    check_file "${distdir}/sql/oewn-base-${TAG}-sqlite-${BUILD}.zip"
 }
 
 # M A I N

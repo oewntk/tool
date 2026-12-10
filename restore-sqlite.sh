@@ -15,7 +15,7 @@ trap on_err ERR
 
 # C O N S T S
 
-thisdir=$(dirname $(readlink -m "$0"))
+thisdir=$(dirname "$(readlink -m "$0")")
 sqldir="${thisdir}/sql"
 dbtype=sqlite
 modules="wn"
@@ -90,7 +90,7 @@ fi
 
 db="$1"
 if [ -z "${db}" ]; then
-	read -p "Enter ${dbtype} database name: " db
+	read -p -r "Enter ${dbtype} database name: " db
 fi
 if [[ "${db}" != *.sqlite ]]; then
 	db="${db}.sqlite"
@@ -121,15 +121,15 @@ tempdir=$(mktemp -d /tmp/sqlite.XXXXXXXXX)
 
 function to_temp() {
 	local sqlfile="$1"
-	local base="$(basename "${sqlfile}")"
+	base="$(basename "${sqlfile}")"
 	echo "${tempdir}/${base}"
 }
 
 function fast() {
 	local sqlfile="$1" # can be or include *
-	local base="$(basename "${sqlfile}")"
+	base="$(basename "${sqlfile}")"
 	local sqlfile2="${tempdir}/${base}"
-	printf '%s\n%s\n%s\n%s\n%s' "${pragmas_quick}" "${begin}" "$(cat ${sqlfile})" "${commit}" "${pragmas_default}"
+	printf '%s\n%s\n%s\n%s\n%s' "${pragmas_quick}" "${begin}" "$(cat "${sqlfile}")" "${commit}" "${pragmas_default}"
 }
 
 function fast_to_temp() {
@@ -146,14 +146,14 @@ function process() {
 		echo -e "${R}${sqlfile} does not exist${Z}"
 		return
 	fi
-	local base="$(basename "${sqlfile}")"
+	base="$(basename "${sqlfile}")"
 	#echo "${base}"
 	case ${op} in
 	create | index | reference | data)
 		sqlite3 -bail -init "${sqlfile}" "${db}" .quit 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}" 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}"
 		;;
 	other | *)
-		local sqlfile2=$(fast_to_temp "${sqlfile}")
+		sqlfile2=$(fast_to_temp "${sqlfile}")
 		sqlite3 -bail -init "${sqlfile2}" "${db}" .quit 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}" 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}"
 		;;
 	esac
@@ -203,10 +203,10 @@ for m in ${modules}; do
 		esac
 		for table in ${tables}; do
 			f="${dir}/${table}${suffix}.sql"
-			if [ ! -e "${f}" -a "${op}" == "reference" ]; then
+			if [ ! -e "${f}" ] && [ "${op}" == "reference" ]; then
 				continue
 			fi
-			echo -e "sql=${Y}$(basename ${f})${Z}"
+			echo -e "sql=${Y}$(basename "${f}")${Z}"
 			process "${f}" "${op}"
 		done
 	done
