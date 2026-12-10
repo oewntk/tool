@@ -9,12 +9,10 @@
       <excludeFolder url="file://$MODULE_DIR$/_out_nids" />
       <excludeFolder url="file://$MODULE_DIR$/images" />
       <excludeFolder url="file://$MODULE_DIR$/legal" />
-      <excludeFolder url="file://$MODULE_DIR$/out" />
       <excludeFolder url="file://$MODULE_DIR$/out-plus" />
       <excludeFolder url="file://$MODULE_DIR$/out-plus_nids" />
       <excludeFolder url="file://$MODULE_DIR$/out-pr" />
       <excludeFolder url="file://$MODULE_DIR$/out-pr_nids" />
-      <excludeFolder url="file://$MODULE_DIR$/out_nids" />
       <excludeFolder url="file://$MODULE_DIR$/out_plus_nids" />
       <excludeFolder url="file://$MODULE_DIR$/plus.log" />
       <excludeFolder url="file://$MODULE_DIR$/pr" />
@@ -29,6 +27,9 @@
       <excludeFolder url="file://$MODULE_DIR$/yaml2" />
       <excludeFolder url="file://$MODULE_DIR$/yamlplus" />
       <excludeFolder url="file://$MODULE_DIR$/out-plus-old" />
+      <excludeFolder url="file://$MODULE_DIR$/out-base" />
+      <excludeFolder url="file://$MODULE_DIR$/out-base_nids" />
+      <excludeFolder url="file://$MODULE_DIR$/out-tmp" />
     </content>
   </component>
 </module>
