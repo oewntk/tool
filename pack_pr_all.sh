@@ -44,7 +44,7 @@ function pack_yaml(){
 function pack_json() {
     echo -e "${M}yaml2json${Z}"
     ./pack_json.sh "${TAG}" "${BUILD}" "out-pr/json" "${distdir}/json" "oewn-pr"
-    ./pack_json.sh "${TAG}" "${BUILD}" "out-pr/json_data_je" "${distdir}/json" "oewn-pr-data"
+    ./pack_json.sh "${TAG}" "${BUILD}" "out-pr/json_data" "${distdir}/json" "oewn-pr-data"
     ./pack_json.sh "${TAG}" "${BUILD}" "out-pr/json_model" "${distdir}/json" "oewn-pr-model"
     check_file "${distdir}/json/oewn-pr-${TAG}.json.zip"
     check_file "${distdir}/json/oewn-pr-data-${TAG}.json.zip"

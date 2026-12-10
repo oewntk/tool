@@ -13,7 +13,7 @@ on_err() {
 trap on_err ERR
 
 source define_colors.sh
-source define_args_nids.sh
+source define_args_nids_base.sh
 
 if [ "$1" == "-h" ]; then
   ./nids.sh --help
