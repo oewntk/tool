@@ -71,7 +71,6 @@ object Grind {
         val outJson by parser.option(          jsonMethodArg,         shortName = "oj", fullName = "out_json",           description = "JSON output method")              .default(JsonMethod.JSON_ELEMENT)
         val outCompact by parser.option(       ArgType.Boolean,       shortName = "oc", fullName = "out_compact",        description = "JSON compact print")              .default(false)
         val outInfo by parser.option(          ArgType.String,        shortName = "oi", fullName = "out_info",           description = "Info output")                     .default("")
-        val skipInverses by parser.option(     ArgType.Boolean,       shortName = "ni", fullName = "skip inverses",      description = "Skip inverse relations")          .default(false)
         val doNotThrow by parser.option(       ArgType.Boolean,       shortName = "nt", fullName = "no_throw",           description = "Do not throw")                    .default(false)
         val verbose by parser.option(          ArgType.Boolean,       shortName = "v",  fullName = "verbose",            description = "Verbose output")                  .default(false)
 
@@ -144,23 +143,60 @@ object Grind {
 
             when (outFormat) {
                 Format.SER -> SerModelConsumer(outFile, verbose = verbose).accept(model)
-                Format.SQL -> SqlModelConsumer(outFile, skipInverses = skipInverses, verbose = verbose).accept(model)
-                Format.WNDB -> WndbModelConsumer(outFile, wndbFlags(wndCompatPointers, wndCompatLexId, wndCompatVFrames), verbose = verbose).accept(model)
+                Format.SQL -> SqlModelConsumer(outFile, verbose = verbose).accept(model)
+                Format.WNDB -> WndbModelConsumer(
+                    outFile,
+                    wndbFlags(wndCompatPointers, wndCompatLexId, wndCompatVFrames),
+                    verbose = verbose
+                ).accept(model)
+
                 Format.YAML -> {
                     if (outMerge)
                         File(outFile, "entries-generated.yaml").delete()
                     when (outSerialization) {
-                        SerializationMode.OEWN -> OEWNYamlModelConsumer(outFile, split = !outOne, dumperOptions = outYaml.options, generated = !outMerge, verbose = verbose).accept(model)
-                        SerializationMode.DATA -> DataYamlModelConsumer(outFile, split = !outOne, dumperOptions = outYaml.options, verbose = verbose).accept(model)
+                        SerializationMode.OEWN -> OEWNYamlModelConsumer(
+                            outFile,
+                            split = !outOne,
+                            dumperOptions = outYaml.options,
+                            generated = !outMerge,
+                            verbose = verbose
+                        ).accept(model)
+
+                        SerializationMode.DATA -> DataYamlModelConsumer(
+                            outFile,
+                            split = !outOne,
+                            dumperOptions = outYaml.options,
+                            verbose = verbose
+                        ).accept(model)
+
                         else -> throw IllegalArgumentException("Unsupported output format")
                     }
                 }
 
                 Format.JSON -> {
                     when (outSerialization) {
-                        SerializationMode.OEWN -> OEWNJsonModelConsumer(outFile, split = !outOne, jsonMethod = outJson, prettyPrint = !outCompact, generated = !outMerge, verbose = verbose).accept(model)
-                        SerializationMode.DATA -> DataJsonModelConsumer(outFile, split = !outOne, jsonMethod = outJson, prettyPrint = !outCompact, verbose = verbose).accept(model)
-                        SerializationMode.MODEL -> ModelJsonModelConsumer(outFile, prettyPrint = !outCompact, verbose = verbose).accept(model)
+                        SerializationMode.OEWN -> OEWNJsonModelConsumer(
+                            outFile,
+                            split = !outOne,
+                            jsonMethod = outJson,
+                            prettyPrint = !outCompact,
+                            generated = !outMerge,
+                            verbose = verbose
+                        ).accept(model)
+
+                        SerializationMode.DATA -> DataJsonModelConsumer(
+                            outFile,
+                            split = !outOne,
+                            jsonMethod = outJson,
+                            prettyPrint = !outCompact,
+                            verbose = verbose
+                        ).accept(model)
+
+                        SerializationMode.MODEL -> ModelJsonModelConsumer(
+                            outFile,
+                            prettyPrint = !outCompact,
+                            verbose = verbose
+                        ).accept(model)
                     }
                 }
 
