@@ -54,7 +54,7 @@ object Grind {
         val out by parser.argument(            ArgType.String,                                                           description = "Output dir or file")
         val in2 by parser.option(              ArgType.String,        shortName = "i2", fullName = "in2",                description = "Extra input dir or file")         .default("")
         val inFormat by parser.option(         formatArg,             shortName = "if", fullName = "in_format",          description = "In format")                       .default(Format.YAML)
-        val inInverses by parser.option(       ArgType.Boolean,       shortName = "iv", fullName = "in_inverses",        description = "Generate inverse relations")      .default(true)
+        val inInverses by parser.option(       ArgType.Boolean,       shortName = "iv", fullName = "in_inverses",        description = "Generate inverse relations")      .default(false)
         val inSerialization by parser.option(  serializationModeArg,  shortName = "is", fullName = "in_serialization",   description = "Serialization mode")              .default(SerializationMode.OEWN)
         val inJson by parser.option(           jsonMethodArg,         shortName = "ij", fullName = "in_json",            description = "JSON input method")               .default(JsonMethod.JSON_ELEMENT)
         val inOne by parser.option(            ArgType.Boolean,       shortName = "i1", fullName = "in_one",             description = "Input one file")                  .default(false)
