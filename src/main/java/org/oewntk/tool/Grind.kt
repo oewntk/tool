@@ -150,7 +150,7 @@ object Grind {
                     if (outMerge)
                         File(outFile, "entries-generated.yaml").delete()
                     when (outSerialization) {
-                        SerializationMode.OEWN -> OEWNYamlModelConsumer(outFile, split = !outOne, dumperOptions = outYaml.options, generated = !outMerge, leaveRedundantRelation = !outInverses, verbose = verbose).accept(model)
+                        SerializationMode.OEWN -> OEWNYamlModelConsumer(outFile, split = !outOne, dumperOptions = outYaml.options, generated = !outMerge, verbose = verbose).accept(model)
                         SerializationMode.DATA -> DataYamlModelConsumer(outFile, split = !outOne, dumperOptions = outYaml.options, verbose = verbose).accept(model)
                         else -> throw IllegalArgumentException("Unsupported output format")
                     }
@@ -158,7 +158,7 @@ object Grind {
 
                 Format.JSON -> {
                     when (outSerialization) {
-                        SerializationMode.OEWN -> OEWNJsonModelConsumer(outFile, split = !outOne, jsonMethod = outJson, prettyPrint = !outCompact, generated = !outMerge, leaveRedundantRelation = !outInverses, verbose = verbose).accept(model)
+                        SerializationMode.OEWN -> OEWNJsonModelConsumer(outFile, split = !outOne, jsonMethod = outJson, prettyPrint = !outCompact, generated = !outMerge, verbose = verbose).accept(model)
                         SerializationMode.DATA -> DataJsonModelConsumer(outFile, split = !outOne, jsonMethod = outJson, prettyPrint = !outCompact, verbose = verbose).accept(model)
                         SerializationMode.MODEL -> ModelJsonModelConsumer(outFile, prettyPrint = !outCompact, verbose = verbose).accept(model)
                     }
