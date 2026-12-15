@@ -15,7 +15,7 @@ trap on_err ERR
 
 # C O N S T S
 
-thisdir=$(dirname $(readlink -m "$0"))
+thisdir=$(dirname "$(readlink -m "$0")")
 sqldir="${thisdir}/sql"
 dbtype=mysql
 modules="wn"
@@ -90,7 +90,7 @@ fi
 
 db="$1"
 if [ -z "${db}" ]; then
-	read -p "Enter ${dbtype} database name: " db
+	read -r -p "Enter ${dbtype} database name: " db
 fi
 export db
 
@@ -103,7 +103,7 @@ function process() {
 		echo -e "${R}${sqlfile} does not exist${Z}"
 		return
 	fi
-	local base="$(basename "${sqlfile}")"
+	base="$(basename "${sqlfile}")"
 	#echo "${base}"
 	mysql ${creds} "${db}" <"${sqlfile}"
 }
@@ -140,7 +140,7 @@ function getcredentialslegacy() {
 
 	# output as commandline switches
 	echo -n "-u ${dbuser} "
-	if [ ! -z "${dbpasswd}" ]; then
+	if [ -n "${dbpasswd}" ]; then
 		if [ "${dbpasswd}" == "?" ]; then
 			echo "--password"
 		else
@@ -152,7 +152,7 @@ function getcredentialslegacy() {
 function getcredentials() {
 	>&2 echo "This requires mysql_config_editor."
 	profiles=$(mysql_config_editor print --all | grep '\[.*\]')
-	if [ ! -z "${profiles}" ]; then
+	if [ -n "${profiles}" ]; then
 		>&2 echo "Existing profiles recorded by mysql_config_editor:"
 		>&2 echo "${profiles}"
 	fi
@@ -167,7 +167,7 @@ function getcredentials() {
 	if ! echo "${profiles}" | grep -q "\[${dbprofile}\]"; then
 
 		# read user
-		read -p "Enter database user: " dbuser
+		read -r -p "Enter database user: " dbuser
 		if [ -z "${dbuser}" ]; then
 			echo "Define ${dbtype} user"
 			exit 1
@@ -225,10 +225,10 @@ for m in ${modules}; do
 		esac
 		for table in ${tables}; do
 			f="${dir}/${table}${suffix}.sql"
-			if [ ! -e "${f}" -a "${op}" == "reference" ]; then
+			if [ ! -e "${f}" ] && [ "${op}" == "reference" ]; then
 				continue
 			fi
-			echo -e "sql=${Y}$(basename ${f})${Z}"
+			echo -e "sql=${Y}$(basename "${f}")${Z}"
 			process "${f}" "${op}"
 		done
 	done

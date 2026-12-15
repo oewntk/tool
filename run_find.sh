@@ -24,7 +24,7 @@ model_key="$1"
 model_args=${BY_KEY_FIND[${model_key}]}
 if [ -z "$model_args" ] ;then
   echo -e "${R}Unknown key ${key}${Z}"
-  exit $1
+  exit 1
   fi
 model_args=$(echo "$model_args" | sed 's/\s\+/ /g')
 echo -e "${B}${model_args}${Z}"
@@ -32,7 +32,7 @@ echo -e "${B}${model_args}${Z}"
 # OUT FORMAT (optional)
 out_key="$1"
 out_args=${BY_KEY_OUT[${out_key}]}
-if [ ! -z "$out_args" ] ;then
+if [ -n "$out_args" ] ;then
   shift
   fi
 out_args=$(echo "$out_args" | sed 's/\s\+/ /g')

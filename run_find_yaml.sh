@@ -32,7 +32,7 @@ echo -e "${B}${model_args}${Z}"
 # OUT FORMAT (optional)
 out_key="$1"
 out_args=${BY_KEY_OUT[${out_key}]}
-if [ ! -z "$out_args" ] ;then
+if [ -n "$out_args" ] ;then
   [ "$#" -eq 0 ] || shift
 fi
 out_args=$(echo "$out_args" | sed 's/\s\+/ /g')
@@ -41,7 +41,7 @@ echo -e "${M}${out_args}${Z}"
 # YAML OUT FORMAT (optional)
 yaml_out_key="$1"
 yaml_out_args=${BY_KEY_YAML_OUT[${yaml_out_key}]}
-if [ ! -z "$yaml_out_args" ] ;then
+if [ -n "$yaml_out_args" ] ;then
   [ "$#" -eq 0 ] || shift
 fi
 yaml_out_args=$(echo "$yaml_out_args" | sed 's/\s\+/ /g')

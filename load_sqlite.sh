@@ -32,16 +32,16 @@ for subtag in "" "-plus"; do
         rm -fR ${expanded}/*
         unzip -q ${source} -d ${expanded}
 
-        pushd ${expanded} >/dev/null
+        pushd "${expanded}" >/dev/null
           sed -i -r 's/sqlite3 (.*)$/sqlite3 -bail \1 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}"/g' restore-sqlite.sh 
           chmod +x restore-sqlite.sh
-          ./restore-sqlite.sh -y -d ${sqlite}
+          ./restore-sqlite.sh -y -d "${sqlite}"
 
-          zip ${sqlitezip} ${sqlite}
+          zip "${sqlitezip}" "${sqlite}"
 
           mv "${sqlite}" ../
           mv "${sqlitezip}" ../
-          ln -sf "../../${sqlitezip}"
+          ln -sf "../../${sqlitezip}" .
         popd >/dev/null
 
         ln -sf "sql/${sqlite}" "../"

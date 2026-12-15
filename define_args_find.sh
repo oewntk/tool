@@ -5,7 +5,6 @@
 IN=out
 IN_SER=ser/oewn.ser
 IN_YAML=yaml
-IN_YAML2=yaml2
 IN_JSON=json
 IN_JSON_FILE=oewn-model.json
 IN_WNDB=wndb

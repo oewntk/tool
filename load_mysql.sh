@@ -32,8 +32,8 @@ for subtag in "" "-plus"; do
            
              pushd ../dist/data/sql >/dev/null
 
-                 rm -fR ${expanded}/*
-                 unzip -q ${source} -d ${expanded}
+                 rm -fR "${expanded}"/*
+                 unzip -q "${source}" -d "${expanded}"
 
                  pushd ${expanded} >/dev/null
                      chmod +x restore-mysql.sh
