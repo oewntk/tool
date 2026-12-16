@@ -1,9 +1,8 @@
 #!/bin/bash
 #
-# Copyright (c) 2024. Bernard Bou.
+# Copyright (c) 2026. Bernard Bou.
+# 16/12/2026
 #
-
-# 22/11/2021
 
 set -eo pipefail
 on_err() {
@@ -90,7 +89,7 @@ fi
 
 db="$1"
 if [ -z "${db}" ]; then
-	read -p -r "Enter ${dbtype} database name: " db
+	read -r -p "Enter ${dbtype} database name: " db
 fi
 if [[ "${db}" != *.sqlite ]]; then
 	db="${db}.sqlite"
@@ -121,12 +120,14 @@ tempdir=$(mktemp -d /tmp/sqlite.XXXXXXXXX)
 
 function to_temp() {
 	local sqlfile="$1"
+	local base
 	base="$(basename "${sqlfile}")"
 	echo "${tempdir}/${base}"
 }
 
 function fast() {
 	local sqlfile="$1" # can be or include *
+	local base
 	base="$(basename "${sqlfile}")"
 	local sqlfile2="${tempdir}/${base}"
 	printf '%s\n%s\n%s\n%s\n%s' "${pragmas_quick}" "${begin}" "$(cat "${sqlfile}")" "${commit}" "${pragmas_default}"
@@ -134,6 +135,7 @@ function fast() {
 
 function fast_to_temp() {
 	local sqlfile="$1" # can be or include *
+	local tempfile
 	tempfile=$(to_temp "${sqlfile}")
 	fast "${sqlfile}" >"${tempfile}"
 	echo "${tempfile}"
@@ -146,6 +148,7 @@ function process() {
 		echo -e "${R}${sqlfile} does not exist${Z}"
 		return
 	fi
+	local base
 	base="$(basename "${sqlfile}")"
 	#echo "${base}"
 	case ${op} in
@@ -153,6 +156,7 @@ function process() {
 		sqlite3 -bail -init "${sqlfile}" "${db}" .quit 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}" 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}"
 		;;
 	other | *)
+		local sqlfile2
 		sqlfile2=$(fast_to_temp "${sqlfile}")
 		sqlite3 -bail -init "${sqlfile2}" "${db}" .quit 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}" 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}"
 		;;
@@ -182,7 +186,10 @@ echo -e "${M}restoring ${db}${Z}"
 if [[ "${dbdelete}" == "true" ]]; then
 	deletedb
 fi
-if ! dbexists; then
+if dbexists; then
+  echo -e "${R}A database exists with this name. Use the -d switch to delete it.${Z}"
+  exit 1
+else
 	createdb
 fi
 

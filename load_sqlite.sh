@@ -1,10 +1,11 @@
 #!/bin/bash
 
 #
-# Copyright (c) 2024. Bernard Bou.
+# Copyright (c) 2026. Bernard Bou.
+# 16/12/2026
 #
 
-set -Eeo pipefail
+set -eo pipefail
 on_err() {
   local exit_code=$?
   local line_no=${BASH_LINENO[0]}
@@ -17,7 +18,7 @@ source define_colors.sh
 
 # M A I N
 
-for subtag in "" "-plus"; do
+for subtag in "-base" "-plus"; do
 
         base=oewn${subtag}-${TAG}-sqlite-${BUILD}
         source=${base}.zip
@@ -26,16 +27,19 @@ for subtag in "" "-plus"; do
         expanded="${base}"
 
         echo -e "${Y}load ${base}${Z}"
+	
+        pushd ../dist/data/sql >/dev/null || exit
 
-        pushd ../dist/data/sql >/dev/null
-
-        rm -fR ${expanded}/*
+        rm -fR "${expanded:?}"/*
         unzip -q ${source} -d ${expanded}
 
-        pushd "${expanded}" >/dev/null
+        pushd "${expanded}" >/dev/null || exit
           sed -i -r 's/sqlite3 (.*)$/sqlite3 -bail \1 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}"/g' restore-sqlite.sh 
           chmod +x restore-sqlite.sh
           ./restore-sqlite.sh -y -d "${sqlite}"
+          T=${G}
+          [ -e "${sqlite}" ] || T=${R}
+          echo -e "${T}${sqlite}${Z} in $(pwd)"
 
           zip "${sqlitezip}" "${sqlite}"
 
@@ -53,8 +57,8 @@ for subtag in "" "-plus"; do
           
         T=${G}
         [ -e "${sqlitezip}" ] || T=${R}
-        echo -e "${T}${sqlitezip}${Z}"
+        echo -e "${T}${sqlitezip}${Z} in $(pwd)"
 
-        popd >/dev/null
+        popd >/dev/null || exit
         
 done

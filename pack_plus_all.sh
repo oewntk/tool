@@ -59,8 +59,8 @@ function pack_wndb() {
     check_file "${distdir}/wndb/oewn-plus-${TAG}.zip"
     check_file "${distdir}/wndb/oewn-plus-${TAG}_bare.dict.tar.gz"
     check_file "${distdir}/wndb/oewn-plus-${TAG}_bare.zip"
-    check_file "${distdir}/wndb/oewn-compat-plus-${TAG}.dict.tar.gz"
-    check_file "${distdir}/wndb/oewn-compat-plus-${TAG}.zip"
+    check_file "${distdir}/wndb/oewn-plus-${TAG}-compat.dict.tar.gz"
+    check_file "${distdir}/wndb/oewn-plus-${TAG}-compat.zip"
 }
 
 function pack_sql(){

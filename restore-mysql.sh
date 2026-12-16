@@ -3,9 +3,9 @@
 # Copyright (c) 2024. Bernard Bou.
 #
 
-# 22/11/2021
+# 16/12/2026
 
-set -eo pipefail
+set -Eeo pipefailo pipefail
 on_err() {
 	local exit_code=$?
 	local line_no=${BASH_LINENO[0]}
@@ -103,7 +103,8 @@ function process() {
 		echo -e "${R}${sqlfile} does not exist${Z}"
 		return
 	fi
-	base="$(basename "${sqlfile}")"
+	#local base
+	#base="$(basename "${sqlfile}")"
 	#echo "${base}"
 	mysql ${creds} "${db}" <"${sqlfile}"
 }
@@ -130,14 +131,12 @@ function getcredentialslegacy() {
 		echo "Define ${dbtype} user"
 		exit 1
 	fi
-
 	# read password unless et in en variable
 	if [ -z "$MYSQLPASSWORD" ]; then
 		read -s -p "Enter ${dbuser}'s password (type '?' if you want to be asked each time, because it's unsafe): " dbpasswd
 	else
 		dbpasswd="$MYSQLPASSWORD"
 	fi
-
 	# output as commandline switches
 	echo -n "-u ${dbuser} "
 	if [ -n "${dbpasswd}" ]; then
@@ -156,29 +155,23 @@ function getcredentials() {
 		>&2 echo "Existing profiles recorded by mysql_config_editor:"
 		>&2 echo "${profiles}"
 	fi
-
 	# read profile
 	read -p "Enter database user profile: " dbprofile
 	if [ -z "${dbprofile}" ]; then
 		echo "Define ${dbtype} user profile"
 		exit 1
 	fi
-
 	if ! echo "${profiles}" | grep -q "\[${dbprofile}\]"; then
-
 		# read user
 		read -r -p "Enter database user: " dbuser
 		if [ -z "${dbuser}" ]; then
 			echo "Define ${dbtype} user"
 			exit 1
 		fi
-
 		# editor
 		>&2 echo "Passing data to mysql_config_editor (password will be obfuscated ~/.mylogin.cnf)"
 		mysql_config_editor set --login-path=${dbprofile} --host=localhost --user=${dbuser} --password
-
 	fi
-
 	# output as commandline switches
 	echo "--login-path=${dbprofile}"
 }
@@ -188,23 +181,21 @@ function getcredentials() {
 echo -e "${M}restoring ${db}${Z}"
 
 #credentials
-#export lcreds=`getcredentialslegacy`
+#export lcreds
+#lcreds=`getcredentialslegacy`
 #echo "credentials (old style) ${lcreds}"
-export creds=$(getcredentials)
+export creds
+creds=$(getcredentials)
 #echo "credentials ${creds}"
 
 #database
+if [[ "${dbdelete}" == "true" ]]; then
+	deletedb
+fi
 if dbexists; then
-	echo "exists ${db}"
+  echo -e "${R}A database exists with this name. Use the -d switch to delete it.${Z}"
+  exit 1
 else
-	echo "does not exists ${db}"
-fi
-if dbexists; then
-	if [[ "${dbdelete}" == "true" ]]; then
-		deletedb
-	fi
-fi
-if ! dbexists; then
 	createdb
 fi
 

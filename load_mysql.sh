@@ -18,7 +18,7 @@ source define_colors.sh
 # M A I N
 
 echo -e "${Y}mysql${Z}"
-for subtag in "" "-plus"; do
+for subtag in "-base" "-plus"; do
 
         base=oewn${subtag}-${TAG}-mysql-${BUILD}
         source=${base}.zip
@@ -30,17 +30,17 @@ for subtag in "" "-plus"; do
         echo -e "${Z}"
         if [[ $REPLY =~ ^[Yy]$ ]]; then
            
-             pushd ../dist/data/sql >/dev/null
+             pushd ../dist/data/sql >/dev/null || exit
 
-                 rm -fR "${expanded}"/*
+                 rm -fR -- "${expanded:?}"/*
                  unzip -q "${source}" -d "${expanded}"
 
-                 pushd ${expanded} >/dev/null
+                 pushd "${expanded}" >/dev/null
                      chmod +x restore-mysql.sh
                      ./restore-mysql.sh -y -d "oewn${subtag}"
                  popd >/dev/null
 
-             popd >/dev/null
+             popd >/dev/null || exit
        fi
 
 done
