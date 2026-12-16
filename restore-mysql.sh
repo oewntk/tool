@@ -1,11 +1,10 @@
 #!/bin/bash
 #
 # Copyright (c) 2024. Bernard Bou.
+# 16/12/2026
 #
 
-# 16/12/2026
-
-set -Eeo pipefailo pipefail
+set -eo pipefail
 on_err() {
 	local exit_code=$?
 	local line_no=${BASH_LINENO[0]}
