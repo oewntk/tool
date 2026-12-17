@@ -71,9 +71,9 @@ if [ ! -e "${indir}" ] && [ ! -d "${indir}" ]; then
 fi
 parent="$(dirname "${indir}")"
 base="$(basename "${indir}")"
-pushd "${parent}" >/dev/null
+pushd "${parent}" >/dev/null || exit
 ln -sfT "${base}" dict
-popd >/dev/null
+popd >/dev/null || exit
 
 # full
 

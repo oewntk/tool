@@ -28,9 +28,9 @@ function check_file() {
     t=$(readlink -m "$1")
     if [ -e "${t}" ]; then
         echo -e "${B}${t}${Z}"
-        pushd "${distdir}" >/dev/null
+        pushd "${distdir}" >/dev/null || exit
         ln -sf "${t}" .
-        popd  >/dev/null
+        popd  >/dev/null || exit
     else
         echo -e "${R}${t}${Z}"
         return 1

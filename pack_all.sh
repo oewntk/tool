@@ -17,6 +17,3 @@ trap on_err ERR
 source define_build.sh
 source define_colors.sh
 
-./pack_base_all.sh "$@"
-./pack_plus_all.sh "$@"
-#./pack_pr_all.sh "$@"
