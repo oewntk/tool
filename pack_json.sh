@@ -61,7 +61,7 @@ echo -e "${M}pack to $(basename "${ZIP_ARCHIVE}")${Z}"
 rm -f "${ZIP_ARCHIVE}"
 zip -j "${ZIP_ARCHIVE}" "${indir}"/*
 zip "${ZIP_ARCHIVE}" OEWN_LICENSE.md
-echo -e "${C}"
+echo -e "${K}"
 unzip -l "${ZIP_ARCHIVE}"
 echo -en "${Z}"
 echo -e "${G}${ZIP_ARCHIVE}${Z}"

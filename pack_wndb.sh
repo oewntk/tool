@@ -80,7 +80,7 @@ popd >/dev/null || exit
 echo -e "${M}pack to $(basename "${TAR_ARCHIVE}")${Z}"
 rm -f "${TAR_ARCHIVE}"
 tar czfh "${TAR_ARCHIVE}" OEWN_LICENSE.md -C "${parent}" dict
-echo -e "${C}"
+echo -e "${K}"
 tar tvf "${TAR_ARCHIVE}"
 echo -en "${Z}"
 echo -e "${G}${TAR_ARCHIVE}${Z}"
@@ -90,7 +90,7 @@ echo -e "${M}pack to $(basename "${ZIP_ARCHIVE}")${Z}"
 rm -f "${ZIP_ARCHIVE}"
 zip -j "${ZIP_ARCHIVE}" "${parent}"/dict/*
 zip "${ZIP_ARCHIVE}" OEWN_LICENSE.md
-echo -e "${C}"
+echo -e "${K}"
 unzip -l "${ZIP_ARCHIVE}"
 echo -en "${Z}"
 echo -e "${G}${ZIP_ARCHIVE}${Z}"
@@ -101,7 +101,7 @@ echo
 echo -e "${M}pack to $(basename "${TAR_ARCHIVE_MIN}")${Z}"
 rm -f "${TAR_ARCHIVE_MIN}"
 tar czhf "${TAR_ARCHIVE_MIN}" OEWN_LICENSE_short.md -C "${parent}" --exclude --exclude dict/lexnames --exclude dict/sensemap.txt --exclude dict/cntlist --exclude dict/cntlist.rev dict
-echo -e "${C}"
+echo -e "${K}"
 tar tvf "${TAR_ARCHIVE_MIN}"
 echo -en "${Z}"
 echo -e "${G}${TAR_ARCHIVE_MIN}${Z}"
@@ -111,7 +111,7 @@ echo -e "${M}pack to $(basename "${ZIP_ARCHIVE_MIN}")${Z}"
 rm -f "${ZIP_ARCHIVE_MIN}"
 zip -j "${ZIP_ARCHIVE_MIN}" "${parent}"/dict/* -x "*lexnames" -x "*sensemap.txt" -x "*cntlist" -x "*cntlist.rev"
 zip "${ZIP_ARCHIVE_MIN}" OEWN_LICENSE_short.md
-echo -e "${C}"
+echo -e "${K}"
 unzip -l "${ZIP_ARCHIVE_MIN}"
 echo -en "${Z}"
 echo -e "${G}${ZIP_ARCHIVE_MIN}${Z}"
