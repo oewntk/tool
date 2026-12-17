@@ -20,8 +20,7 @@ source define_colors.sh
 
 # M A I N
 
-subtag="-wn"
-base=oewn${subtag}-${TAG31}-sqlite-${BUILD}
+base=wn-${TAG31}-sqlite-${BUILD}
 source=${base}.zip
 expanded="${base}"
 sqlite=${base}.sqlite

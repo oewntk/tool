@@ -20,8 +20,7 @@ source define_colors.sh
 
 # M A I N
 
-subtag="-wn"
-base=oewn${subtag}-${TAG31}-mysql-${BUILD}
+base=wn-${TAG31}-mysql-${BUILD}
 source=${base}.zip
 expanded="${base}"
 
@@ -31,6 +30,6 @@ pushd ../dist/data/sql >/dev/null || exit
   unzip -q "${source}" -d "${expanded}"
   pushd "${expanded}" >/dev/null || exit
     chmod +x restore-mysql.sh
-    ./restore-mysql.sh -y -d "${subtag}31"
+    ./restore-mysql.sh -y -d "wn${TAG31}"
   popd >/dev/null || exit
 popd >/dev/null || exit
