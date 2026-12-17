@@ -77,6 +77,8 @@ function pack_wndb() {
 
 function pack_sql(){
     echo -e "${M}yaml2sql${Z}"
+    sed -i -r 's|ALTER TABLE `senses` ADD CONSTRAINT `pk_senses` PRIMARY KEY|ALTER TABLE `senses` ADD KEY `k_senses_senseid`|g' sql/mysql/index/senses-index.sql
+    sed -i -r 's|ALTER TABLE `senses` ADD CONSTRAINT `uk_senses_sensekey` UNIQUE KEY|ALTER TABLE `senses` ADD KEY `k_senses_sensekey`|g' sql/mysql/index/senses-index.sql
     ./pack_sql.sh "${TAG}" "${BUILD}" "out-plus/sql" "${distdir}/sql" "-plus"
     check_file "${distdir}/sql/oewn-plus-${TAG}-mysql-${BUILD}.zip"
     check_file "${distdir}/sql/oewn-plus-${TAG}-sqlite-${BUILD}.zip"
