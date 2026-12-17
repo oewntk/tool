@@ -67,7 +67,7 @@ function pack_wndb(){
 
 function pack_sql(){
     echo -e "${M}yaml2sql${Z}"
-    ./pack_sql.sh "${TAG}" "${BUILD}" "out-base/sql" "${distdir}/sql" "-base"
+    ./pack_sql.sh 'oewn' "${TAG}" "${BUILD}" "out-base/sql" "${distdir}/sql" "-base"
     check_file "${distdir}/sql/oewn-base-${TAG}-mysql-${BUILD}.zip"
     check_file "${distdir}/sql/oewn-base-${TAG}-sqlite-${BUILD}.zip"
 }

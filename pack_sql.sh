@@ -19,6 +19,12 @@ source define_colors.sh
 
 # P A R A M S
 
+dbase=$1
+[ "$#" -eq 0 ] || shift
+if [ -z "${dbase}" ]; then
+  dbase=oewn
+fi
+
 dbtag=$1
 [ "$#" -eq 0 ] || shift
 if [ -z "${dbtag}" ]; then
@@ -57,4 +63,4 @@ echo "pack to ${outdir} from ${indir} extra=${extra}"
 echo -e "${C}packing ${Y}${dbtag}${Z}"
 echo "ant pack with dbtag=${dbtag}"
 mkdir -p "${outdir}"
-ant -f make-dist-sql.xml -Ddbdir="${indir}" -Ddbtag="${dbtag}" -Dversion="${build}" -Doutdir="${outdir}" -Dextra="${extra}"
+ant -f make-dist-sql.xml -Ddbase="${dbase}" -Ddbdir="${indir}" -Ddbtag="${dbtag}" -Dversion="${build}" -Doutdir="${outdir}" -Dextra="${extra}"

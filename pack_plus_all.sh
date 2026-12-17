@@ -79,7 +79,7 @@ function pack_sql(){
     echo -e "${M}yaml2sql${Z}"
     sed -i -r 's|ALTER TABLE `senses` ADD CONSTRAINT `pk_senses` PRIMARY KEY|ALTER TABLE `senses` ADD KEY `k_senses_senseid`|g' sql/mysql/index/senses-index.sql
     sed -i -r 's|ALTER TABLE `senses` ADD CONSTRAINT `uk_senses_sensekey` UNIQUE KEY|ALTER TABLE `senses` ADD KEY `k_senses_sensekey`|g' sql/mysql/index/senses-index.sql
-    ./pack_sql.sh "${TAG}" "${BUILD}" "out-plus/sql" "${distdir}/sql" "-plus"
+    ./pack_sql.sh 'oewn' "${TAG}" "${BUILD}" "out-plus/sql" "${distdir}/sql" "-plus"
     check_file "${distdir}/sql/oewn-plus-${TAG}-mysql-${BUILD}.zip"
     check_file "${distdir}/sql/oewn-plus-${TAG}-sqlite-${BUILD}.zip"
 }
@@ -88,7 +88,7 @@ function pack_sql31(){
     echo -e "${M}wndb312sql${Z}"
     sed -i 's|CREATE UNIQUE INDEX `pk_senses`|CREATE INDEX `k_senses`|g' out31-plus/sql/sqlite/index/senses-index.sql
     sed -i 's|CREATE UNIQUE INDEX `uk_senses_sensekey`|CREATE INDEX `k_senses_sensekey`|g' out31-plus/sql/sqlite/index/senses-index.sql
-    ./pack_sql.sh "${TAG31}" "${BUILD}" "out31-plus/sql" "${distdir}/sql" "-wn"
+    ./pack_sql.sh 'wn' "${TAG31}" "${BUILD}" "out31-plus/sql" "${distdir}/sql" "-wn"
     check_file "${distdir}/sql/oewn-wn-${TAG31}-mysql-${BUILD}.zip"
     check_file "${distdir}/sql/oewn-wn-${TAG31}-sqlite-${BUILD}.zip"
 }
