@@ -51,6 +51,16 @@ function pack_json() {
     check_file "${distdir}/json/oewn-plus-model-${TAG}.json.zip"
 }
 
+function pack_json31() {
+    echo -e "${M}yaml2json${Z}"
+    ./pack_json.sh "${TAG31}" "${BUILD}" "out31-plus/json" "${distdir}/json" "oewn-wn"
+    ./pack_json.sh "${TAG31}" "${BUILD}" "out31-plus/json_data" "${distdir}/json" "oewn-wn-data"
+    ./pack_json.sh "${TAG31}" "${BUILD}" "out31-plus/json_model" "${distdir}/json" "oewn-wn-model"
+    check_file "${distdir}/json/oewn-wn-${TAG31}.json.zip"
+    check_file "${distdir}/json/oewn-wn-data-${TAG31}.json.zip"
+    check_file "${distdir}/json/oewn-wn-model-${TAG31}.json.zip"
+}
+
 function pack_wndb() {
     echo -e "${M}yaml2wndb${Z}"
     ./pack_wndb.sh "plus-${TAG}" "${BUILD}" "out-plus/wndb" "${distdir}/wndb" ''
@@ -70,19 +80,28 @@ function pack_sql(){
     check_file "${distdir}/sql/oewn-plus-${TAG}-sqlite-${BUILD}.zip"
 }
 
+function pack_sql31(){
+    echo -e "${M}wndb312sql${Z}"
+    ./pack_sql.sh "${TAG31}" "${BUILD}" "out31-plus/sql" "${distdir}/sql" "-wn"
+    check_file "${distdir}/sql/oewn-wn-${TAG31}-mysql-${BUILD}.zip"
+    check_file "${distdir}/sql/oewn-wn-${TAG31}-sqlite-${BUILD}.zip"
+}
+
 # M A I N
 
 echo -e "${Y}pack plus${Z}"
 packs="$1"
 if [ -z "${packs}" ]; then
-  packs="WNDB SQL YAML JSON"
+  packs="WNDB SQL SQL31 YAML JSON JSON31"
 fi
 for p in ${packs}; do
   echo -e "${Y}${p}${Z}"
   case "$p" in
-    YAML) pack_yaml ;;
-    JSON) pack_json ;;
-    SQL)  pack_sql  ;;
-    WNDB) pack_wndb ;;
+    YAML)   pack_yaml   ;;
+    JSON)   pack_json   ;;
+    JSON31) pack_json31 ;;
+    SQL)    pack_sql    ;;
+    SQL31)  pack_sql31  ;;
+    WNDB)   pack_wndb   ;;
   esac
 done
