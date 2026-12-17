@@ -45,9 +45,9 @@ function pack_yaml(){
 
 function pack_json(){
     echo -e "${M}yaml2json${Z}"
-    ./pack_json.sh "${TAG}" "${BUILD}" "out-base/json" "${distdir}/json" "oewn-base"
-    ./pack_json.sh "${TAG}" "${BUILD}" "out-base/json_data" "${distdir}/json" "oewn-base-data"
-    ./pack_json.sh "${TAG}" "${BUILD}" "out-base/json_model" "${distdir}/json" "oewn-base-model"
+    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-base/json" "${distdir}/json" "-base"
+    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-base/json_data" "${distdir}/json" "-base-data"
+    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-base/json_model" "${distdir}/json" "-base-model"
     check_file "${distdir}/json/oewn-base-${TAG}.json.zip"
     check_file "${distdir}/json/oewn-base-data-${TAG}.json.zip"
     check_file "${distdir}/json/oewn-base-model-${TAG}.json.zip"

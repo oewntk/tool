@@ -45,22 +45,22 @@ function pack_yaml(){
 
 function pack_json() {
     echo -e "${M}yaml2json${Z}"
-    ./pack_json.sh "${TAG}" "${BUILD}" "out-plus/json" "${distdir}/json" "oewn-plus"
-    ./pack_json.sh "${TAG}" "${BUILD}" "out-plus/json_data" "${distdir}/json" "oewn-plus-data"
-    ./pack_json.sh "${TAG}" "${BUILD}" "out-plus/json_model" "${distdir}/json" "oewn-plus-model"
-    check_file "${distdir}/json/oewn-plus-${TAG}.json.zip"
-    check_file "${distdir}/json/oewn-plus-data-${TAG}.json.zip"
-    check_file "${distdir}/json/oewn-plus-model-${TAG}.json.zip"
+    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-plus/json" "${distdir}/json" "-plus"
+    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-plus/json_data" "${distdir}/json" "-plus-data"
+    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-plus/json_model" "${distdir}/json" "-plus-model"
+    check_file "${distdir}/json/oewn-${TAG}-plus.json.zip"
+    check_file "${distdir}/json/oewn-${TAG}-plus-data.json.zip"
+    check_file "${distdir}/json/oewn-${TAG}-plus-model.json.zip"
 }
 
 function pack_json31() {
     echo -e "${M}yaml2json${Z}"
-    ./pack_json.sh "${TAG31}" "${BUILD}" "out31-plus/json" "${distdir}/json" "wn"
-    ./pack_json.sh "${TAG31}" "${BUILD}" "out31-plus/json_data" "${distdir}/json" "wn-data"
-    ./pack_json.sh "${TAG31}" "${BUILD}" "out31-plus/json_model" "${distdir}/json" "wn-model"
+    ./pack_json.sh "wn" "${TAG31}" "${BUILD}" "out31-plus/json" "${distdir}/json" ""
+    ./pack_json.sh "wn" "${TAG31}" "${BUILD}" "out31-plus/json_data" "${distdir}/json" "-data"
+    ./pack_json.sh "wn" "${TAG31}" "${BUILD}" "out31-plus/json_model" "${distdir}/json" "-model"
     check_file "${distdir}/json/wn-${TAG31}.json.zip"
-    check_file "${distdir}/json/wn-data-${TAG31}.json.zip"
-    check_file "${distdir}/json/wn-model-${TAG31}.json.zip"
+    check_file "${distdir}/json/wn-${TAG31}-data.json.zip"
+    check_file "${distdir}/json/wn-${TAG31}-model.json.zip"
 }
 
 function pack_wndb() {

@@ -19,6 +19,12 @@ source define_colors.sh
 
 # P A R A M S
 
+dbase=$1
+[ "$#" -eq 0 ] || shift
+if [ -z "${dbase}" ]; then
+  dbase=oewn
+fi
+
 dbtag=$1
 [ "$#" -eq 0 ] || shift
 if [ -z "${dbtag}" ]; then
@@ -43,20 +49,20 @@ if [ -z "${outdir}" ]; then
   outdir=$(pwd)
 fi
 
-outfile=$1
+extra=$1
 [ "$#" -eq 0 ] || shift
-if [ -z "${outfile}" ]; then
-  outfile="oewn"
+if [ -z "${extra}" ]; then
+  extra=""
 fi
 
-echo -e "${M}${dbtag}-${build} ${C}${indir} -> ${outdir}/${outfile}${Z}"
-echo "pack ${outfile}-${dbtag}.json.zip to ${outdir} from ${indir}"
+echo -e "${M}${dbtag}-${build} ${C}${indir} -> ${outdir}/${extra}${Z}"
+echo "pack ${extra}-${dbtag}.json.zip to ${outdir} from ${indir}"
 
 # M A I N
 
 mkdir -p "${outdir}"
 
-ZIP_ARCHIVE=${outdir}/${outfile}-${dbtag}.json.zip
+ZIP_ARCHIVE=${outdir}/${dbase}-${dbtag}${extra}.json.zip
 echo -e "${M}pack to $(basename "${ZIP_ARCHIVE}")${Z}"
 rm -f "${ZIP_ARCHIVE}"
 zip -j "${ZIP_ARCHIVE}" "${indir}"/*
