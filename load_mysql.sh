@@ -37,10 +37,10 @@ for subtag in "-base" "-plus"; do
                  rm -fR -- "${expanded:?}"/*
                  unzip -q "${source}" -d "${expanded}"
 
-                 pushd "${expanded}" >/dev/null
+                 pushd "${expanded}" >/dev/null || exit
                      chmod +x restore-mysql.sh
                      ./restore-mysql.sh -y -d "oewn${subtag}"
-                 popd >/dev/null
+                 popd >/dev/null || exit
 
              popd >/dev/null || exit
        fi

@@ -44,7 +44,7 @@ pushd ../dist/data/sql >/dev/null || exit
     mv "${sqlite}" ../
     mv "${sqlitezip}" ../
     ln -sf "../../${sqlitezip}" .
-  popd >/dev/null
+  popd >/dev/null || exit
 
   ln -sf "sql/${sqlite}" "../"
   ln -sf "sql/${sqlitezip}" "../"
