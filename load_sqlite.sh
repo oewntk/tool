@@ -31,7 +31,7 @@ for subtag in "-base" "-plus"; do
         pushd ../dist/data/sql >/dev/null || exit
 
         rm -fR "${expanded:?}"/*
-        unzip -q ${source} -d ${expanded}
+        unzip -q "${source}" -d "${expanded}"
 
         pushd "${expanded}" >/dev/null || exit
           sed -i -r 's/sqlite3 (.*)$/sqlite3 -bail \1 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}"/g' restore-sqlite.sh 
