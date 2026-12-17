@@ -31,6 +31,8 @@
       <excludeFolder url="file://$MODULE_DIR$/out-base_nids" />
       <excludeFolder url="file://$MODULE_DIR$/out-tmp" />
       <excludeFolder url="file://$MODULE_DIR$/out" />
+      <excludeFolder url="file://$MODULE_DIR$/out31-base" />
+      <excludeFolder url="file://$MODULE_DIR$/out31-plus" />
     </content>
   </component>
 </module>
