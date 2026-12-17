@@ -188,13 +188,17 @@ creds=$(getcredentials)
 #echo "credentials ${creds}"
 
 #database
-if [[ "${dbdelete}" == "true" ]]; then
-	deletedb
+if dbexists; then
+	echo "exists ${db}"
+else
+	echo "does not exists ${db}"
 fi
 if dbexists; then
-  echo -e "${R}A database exists with this name. Use the -d switch to delete it.${Z}"
-  exit 1
-else
+	if [[ "${dbdelete}" == "true" ]]; then
+		deletedb
+	fi
+fi
+if ! dbexists; then
 	createdb
 fi
 
