@@ -80,7 +80,7 @@ if [ -z "${packs}" ]; then
   packs="WNDB SQL YAML JSON"
 fi
 for p in ${packs}; do
-  echo -e "${Y}${p}${Z}"
+  echo -e "${M}${p}${Z}"
   case "$p" in
     YAML) pack_yaml ;;
     JSON) pack_json ;;
