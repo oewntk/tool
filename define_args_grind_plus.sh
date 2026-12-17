@@ -29,4 +29,4 @@ export BY_KEY_GRIND=(
 [WNB31_SQL]="              -b -iv -if wndb -of sql   ${IN}/wndb31 -i2 ${IN2}/wndb2  ${OUT31}/sql                       -oi ${OUT31}/sql/oewn.info        "
 )
 export KEYS_GRIND="${!BY_KEY_GRIND[*]}"
-export KEYS_GRIND="YAM_SER YAM_YAM YAM_SQL YAM_WNB YAM_WNB_C YAM_JSN_M YAM_JSN_O YAM_JSN_O1 YAM_JSN_D YAM_JSN_D1 YAM_JSN_DA YAM_JSN_DV"
+export KEYS_GRIND="YAM_SER YAM_YAM YAM_SQL YAM_WNB YAM_WNB_C YAM_JSN_M YAM_JSN_O YAM_JSN_O1 YAM_JSN_D YAM_JSN_D1 YAM_JSN_DA YAM_JSN_DV WNB31_JSN WNB31_SQL"
