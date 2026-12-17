@@ -1,7 +1,8 @@
 #!/bin/bash
 
 #
-# Copyright (c) 2024. Bernard Bou.
+# Copyright (c) 2026. Bernard Bou.
+# 16/12/2026
 #
 
 set -Eeo pipefail
@@ -17,29 +18,19 @@ trap on_err ERR
 source define_build.sh
 source define_colors.sh
 
-function fix(){
-
-}
-
 # M A I N
 
-echo -e "${Y}mysql${Z}"
 subtag="-wn"
-base=oewn${subtag}-${TAG}-mysql-${BUILD}
+base=oewn${subtag}-${TAG31}-mysql-${BUILD}
 source=${base}.zip
 expanded="${base}"
-echo -e "${Y}load ${base}${Z}"
-read -p "Are you sure you want to load ${TAG} to MySql oewn${subtag} ? " -n 1 -r
-echo    # (optional) move to a new line
-echo -e "${Z}"
-if [[ $REPLY =~ ^[Yy]$ ]]; then
 
-     pushd ../dist/data/sql >/dev/null || exit
-         rm -fR -- "${expanded:?}"/*
-         unzip -q "${source}" -d "${expanded}"
-         pushd "${expanded}" >/dev/null
-             chmod +x restore-mysql.sh
-             ./restore-mysql.sh -y -d "oewn${subtag}"
-         popd >/dev/null
-     popd >/dev/null || exit
-fi
+echo -e "${Y}mysql 31${Z}"
+pushd ../dist/data/sql >/dev/null || exit
+  rm -fR -- "${expanded:?}"/*
+  unzip -q "${source}" -d "${expanded}"
+  pushd "${expanded}" >/dev/null
+    chmod +x restore-mysql.sh
+    ./restore-mysql.sh -y -d "${subtag}31"
+  popd >/dev/null
+popd >/dev/null || exit

@@ -5,7 +5,7 @@
 # 16/12/2026
 #
 
-set -eo pipefail
+set -Eeo pipefail
 on_err() {
   local exit_code=$?
   local line_no=${BASH_LINENO[0]}
@@ -23,41 +23,35 @@ source define_colors.sh
 subtag="-wn"
 base=oewn${subtag}-${TAG31}-sqlite-${BUILD}
 source=${base}.zip
+expanded="${base}"
 sqlite=${base}.sqlite
 sqlitezip=${sqlite}.zip
-expanded="${base}"
 
-echo -e "${Y}load ${base}${Z}"
+echo -e "${Y}load 31${base}${Z}"
 pushd ../dist/data/sql >/dev/null || exit
+  rm -fR "${expanded:?}"/*
+  unzip -q "${source}" -d "${expanded}"
+  pushd "${expanded}" >/dev/null || exit
+    sed -i -r 's/sqlite3 (.*)$/sqlite3 -bail \1 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}"/g' restore-sqlite.sh
+    chmod +x restore-sqlite.sh
+    ./restore-sqlite.sh -y -d "${sqlite}"
+    T=${G}
+    [ -e "${sqlite}" ] || T=${R}
+    echo -e "${T}${sqlite}${Z} in $(pwd)"
 
-rm -fR "${expanded:?}"/*
-unzip -q "${source}" -d "${expanded}"
+    zip "${sqlitezip}" "${sqlite}"
 
-pushd "${expanded}" >/dev/null || exit
-  sed -i -r 's/sqlite3 (.*)$/sqlite3 -bail \1 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}"/g' restore-sqlite.sh
-  chmod +x restore-sqlite.sh
-  ./restore-sqlite.sh -y -d "${sqlite}"
+    mv "${sqlite}" ../
+    mv "${sqlitezip}" ../
+    ln -sf "../../${sqlitezip}" .
+  popd >/dev/null
+
+  ln -sf "sql/${sqlite}" "../"
+  ln -sf "sql/${sqlitezip}" "../"
   T=${G}
   [ -e "${sqlite}" ] || T=${R}
-  echo -e "${T}${sqlite}${Z} in $(pwd)"
-
-  zip "${sqlitezip}" "${sqlite}"
-
-  mv "${sqlite}" ../
-  mv "${sqlitezip}" ../
-  ln -sf "../../${sqlitezip}" .
-popd >/dev/null
-
-ln -sf "sql/${sqlite}" "../"
-ln -sf "sql/${sqlitezip}" "../"
-
-T=${G}
-[ -e "${sqlite}" ] || T=${R}
-echo -e "${T}${sqlite}${Z}"
-
-T=${G}
-[ -e "${sqlitezip}" ] || T=${R}
-echo -e "${T}${sqlitezip}${Z} in $(pwd)"
-
+  echo -e "${T}${sqlite}${Z}"
+  T=${G}
+  [ -e "${sqlitezip}" ] || T=${R}
+  echo -e "${T}${sqlitezip}${Z} in $(pwd)"
 popd >/dev/null || exit
-
