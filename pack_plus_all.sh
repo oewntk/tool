@@ -82,6 +82,8 @@ function pack_sql(){
 
 function pack_sql31(){
     echo -e "${M}wndb312sql${Z}"
+    sed -i 's|CREATE UNIQUE INDEX `pk_senses`|CREATE INDEX `k_senses`|g' out31-plus/sql/sqlite/index/senses-index.sql
+    sed -i 's|CREATE UNIQUE INDEX `uk_senses_sensekey`|CREATE INDEX `k_senses_sensekey`|g' out31-plus/sql/sqlite/index/senses-index.sql
     ./pack_sql.sh "${TAG31}" "${BUILD}" "out31-plus/sql" "${distdir}/sql" "-wn"
     check_file "${distdir}/sql/oewn-wn-${TAG31}-mysql-${BUILD}.zip"
     check_file "${distdir}/sql/oewn-wn-${TAG31}-sqlite-${BUILD}.zip"
