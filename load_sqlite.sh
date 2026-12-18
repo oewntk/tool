@@ -32,34 +32,34 @@ for subtag in "-base" "-plus"; do
 	
         pushd ../dist/data/sql >/dev/null || exit
 
-        rm -fR "${expanded:?}"/*
-        unzip -q "${source}" -d "${expanded}"
+            rm -fR "${expanded:?}"/*
+            unzip -q "${source}" -d "${expanded}"
 
-        pushd "${expanded}" >/dev/null || exit
-          sed -i -r 's/sqlite3 (.*)$/sqlite3 -bail \1 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}"/g' restore-sqlite.sh 
-          chmod +x restore-sqlite.sh
-          ./restore-sqlite.sh -y -d "${sqlite}"
-          T=${G}
-          [ -e "${sqlite}" ] || T=${R}
-          echo -e "${T}${sqlite}${Z} in $(pwd)"
+            pushd "${expanded}" >/dev/null || exit
+                sed -i -r 's/sqlite3 (.*)$/sqlite3 -bail \1 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}"/g' restore-sqlite.sh
+                chmod +x restore-sqlite.sh
+                ./restore-sqlite.sh -y -d "${sqlite}"
+                T=${G}
+                [ -e "${sqlite}" ] || T=${R}
+                echo -e "${T}${sqlite}${Z} in $(pwd)"
 
-          zip "${sqlitezip}" "${sqlite}"
+                zip "${sqlitezip}" "${sqlite}"
 
-          mv "${sqlite}" ../
-          mv "${sqlitezip}" ../
-          ln -sf "../../${sqlitezip}" .
-        popd >/dev/null || exit
+                mv "${sqlite}" ../
+                mv "${sqlitezip}" ../
+                ln -sf "../../${sqlitezip}" .
+            popd >/dev/null || exit
 
-        ln -sf "sql/${sqlite}" "../"
-        ln -sf "sql/${sqlitezip}" "../"
+            ln -sf "sql/${sqlite}" "../"
+            ln -sf "sql/${sqlitezip}" "../"
 
-        T=${G}
-        [ -e "${sqlite}" ] || T=${R}
-        echo -e "${T}${sqlite}${Z}"
-          
-        T=${G}
-        [ -e "${sqlitezip}" ] || T=${R}
-        echo -e "${T}${sqlitezip}${Z} in $(pwd)"
+            T=${G}
+            [ -e "${sqlite}" ] || T=${R}
+            echo -e "${T}${sqlite}${Z}"
+
+            T=${G}
+            [ -e "${sqlitezip}" ] || T=${R}
+            echo -e "${T}${sqlitezip}${Z} in $(pwd)"
 
         popd >/dev/null || exit
         
