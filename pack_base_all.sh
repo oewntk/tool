@@ -43,14 +43,14 @@ function pack_yaml(){
     check_file "${distdir}/yaml/oewn-base-${TAG}.yaml.zip"
 }
 
-function pack_json(){
+function pack_json() {
     echo -e "${M}yaml2json${Z}"
-    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-base/json" "${distdir}/json" "-base"
-    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-base/json_data" "${distdir}/json" "-base-data"
-    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-base/json_model" "${distdir}/json" "-base-model"
-    check_file "${distdir}/json/oewn-base-${TAG}.json.zip"
-    check_file "${distdir}/json/oewn-base-data-${TAG}.json.zip"
-    check_file "${distdir}/json/oewn-base-model-${TAG}.json.zip"
+    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-base/json" "${distdir}/json" "-base" "-oewn"
+    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-base/json_data" "${distdir}/json" "-base" "-data"
+    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-base/json_model" "${distdir}/json" "-base" "-model"
+    check_file "${distdir}/json/oewn-base-${TAG}-oewn.json.zip"
+    check_file "${distdir}/json/oewn-base-${TAG}-data.json.zip"
+    check_file "${distdir}/json/oewn-base-${TAG}-model.json.zip"
 }
 
 function pack_wndb(){

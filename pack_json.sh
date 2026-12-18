@@ -55,14 +55,20 @@ if [ -z "${extra}" ]; then
   extra=""
 fi
 
+extra2=$1
+[ "$#" -eq 0 ] || shift
+if [ -z "${extra2}" ]; then
+  extra2=""
+fi
+
 echo -e "${M}${dbtag}-${build} ${C}${indir} -> ${outdir}/${extra}${Z}"
-echo "pack ${extra}-${dbtag}.json.zip to ${outdir} from ${indir}"
+echo "pack ${dbase}${extra}-${dbtag}${extra2}.json.zip to ${outdir} from ${indir}"
 
 # M A I N
 
 mkdir -p "${outdir}"
 
-ZIP_ARCHIVE=${outdir}/${dbase}-${dbtag}${extra}.json.zip
+ZIP_ARCHIVE=${outdir}/${dbase}${extra}-${dbtag}${extra2}.json.zip
 echo -e "${M}pack to $(basename "${ZIP_ARCHIVE}")${Z}"
 rm -f "${ZIP_ARCHIVE}"
 zip -j "${ZIP_ARCHIVE}" "${indir}"/*

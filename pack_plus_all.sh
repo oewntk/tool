@@ -9,8 +9,7 @@ on_err() {
   local exit_code=$?
   local line_no=${BASH_LINENO[0]}
   local source_file=${BASH_SOURCE[1]}
-echo "Error in ${source_file}, line ${line_no} (exit code: ${exit_code})."
-
+  echo "Error in ${source_file}, line ${line_no} (exit code: ${exit_code})."
 }
 trap on_err ERR
 
@@ -45,20 +44,20 @@ function pack_yaml(){
 
 function pack_json() {
     echo -e "${M}yaml2json${Z}"
-    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-plus/json" "${distdir}/json" "-plus"
-    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-plus/json_data" "${distdir}/json" "-plus-data"
-    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-plus/json_model" "${distdir}/json" "-plus-model"
-    check_file "${distdir}/json/oewn-${TAG}-plus.json.zip"
-    check_file "${distdir}/json/oewn-${TAG}-plus-data.json.zip"
-    check_file "${distdir}/json/oewn-${TAG}-plus-model.json.zip"
+    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-plus/json" "${distdir}/json" "-plus" "-oewn"
+    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-plus/json_data" "${distdir}/json" "-plus" "-data"
+    ./pack_json.sh "oewn" "${TAG}" "${BUILD}" "out-plus/json_model" "${distdir}/json" "-plus" "-model"
+    check_file "${distdir}/json/oewn-plus-${TAG}-oewn.json.zip"
+    check_file "${distdir}/json/oewn-plus-${TAG}-data.json.zip"
+    check_file "${distdir}/json/oewn-plus-${TAG}-model.json.zip"
 }
 
 function pack_json31() {
     echo -e "${M}yaml2json${Z}"
-    ./pack_json.sh "wn" "${TAG31}" "${BUILD}" "out31-plus/json" "${distdir}/json" ""
-    ./pack_json.sh "wn" "${TAG31}" "${BUILD}" "out31-plus/json_data" "${distdir}/json" "-data"
-    ./pack_json.sh "wn" "${TAG31}" "${BUILD}" "out31-plus/json_model" "${distdir}/json" "-model"
-    check_file "${distdir}/json/wn-${TAG31}.json.zip"
+    ./pack_json.sh "wn" "${TAG31}" "${BUILD}" "out31-plus/json" "${distdir}/json" "" "-oewn"
+    ./pack_json.sh "wn" "${TAG31}" "${BUILD}" "out31-plus/json_data" "${distdir}/json" "" "-data"
+    ./pack_json.sh "wn" "${TAG31}" "${BUILD}" "out31-plus/json_model" "${distdir}/json" "" "-model"
+    check_file "${distdir}/json/wn-${TAG31}-oewn.json.zip"
     check_file "${distdir}/json/wn-${TAG31}-data.json.zip"
     check_file "${distdir}/json/wn-${TAG31}-model.json.zip"
 }
