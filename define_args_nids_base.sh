@@ -14,7 +14,7 @@ export BY_KEY_NIDS=(
 [SER]="                    -if ser   ${IN}/ser/oewn.ser                     ${OUT}/ser               "
 [YAM]="                    -if yaml  ${IN}/yaml                             ${OUT}/yaml              "
 [WNB]="                    -if wndb  ${IN}/wndb                             ${OUT}/wndb              "
-[WNB_C]="                  -if wndb  ${IN}/wndb_compat                      ${OUT}/wndb_c            "
+[WNB_C]="                  -if wndb  ${IN}/wndb_compat                      ${OUT}/wndb_compat       "
 [WNB31]="                  -if wndb  ${IN2}/wndb31 -i2 ${IN2}/wndb2         ${OUT}/wndb31            "
 
 [JSN_M]=" -is m            -if json  ${IN}/json_model/oewn-model.json       ${OUT}/json_model        "
